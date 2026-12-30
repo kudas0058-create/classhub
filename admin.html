@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="lo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>ຜູ້ດູແລ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fd;--card:#fff;--ink:#1b2333;--mut:#5d6b85;--line:#dde4f1;--pri:#2a62c9;--bad:#d33;--ok:#1f9d57}
+@media (prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa8c2;--line:#2b3548;--pri:#6f9bf0;--bad:#ff7a70;--ok:#4fcf8a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans Lao',system-ui,sans-serif;padding:16px}
+.w{max-width:680px;margin:0 auto}h1{font-size:22px}input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px;min-height:46px}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;background:var(--pri);color:#fff}
+.r{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;display:flex;gap:10px;align-items:center}
+.r .g{flex:1;min-width:0}.r b{display:block}.r small{color:var(--mut)}.r a{color:var(--pri)}.off{opacity:.55}.ob{background:var(--bad)}.err{color:var(--bad);min-height:1.4em}
+</style></head><body><div class="w">
+<h1>ຜູ້ດູແລລະບົບ — ລາຍຊື່ຫ້ອງ</h1>
+<input id="key" type="password" placeholder="ລະຫັດຜູ້ດູແລ (ADMIN_KEY)" autocomplete="off">
+<p><button id="go" type="button" style="width:100%">ເບິ່ງລາຍຊື່ຫ້ອງ</button></p><div class="err" id="err"></div><div id="st"></div><div id="list"></div></div>
+<script>
+var CENTRAL_URL = 'https://script.google.com/macros/s/AKfycbxEbyW7yRU-6U50RUPZxhlPDP5IaQFQnUlvnLe1xoaK1w8Pg6kkF-Kmh0uClwgLGMsRpQ/exec', $ = function(i){ return document.getElementById(i); };
+function api(p){ var u = new URL(CENTRAL_URL); Object.keys(p).forEach(function(k){ u.searchParams.set(k, p[k]); }); return fetch(u).then(function(r){ return r.json(); }); }
+function status(){
+  var box = $('st'); box.textContent = '';
+  api({ api: 'adminStatus', key: $('key').value }).then(function(r){
+    if (r.status !== 'ok') return;
+    var rows = [], bk = r.backup;
+    rows.push([r.backupTrigger ? '✅' : '⚠️', 'ສຳຮອງອັດຕະໂນມັດ', r.backupTrigger ? 'ເປີດຢູ່' : 'ຍັງບໍ່ເປີດ (Run setupBackup)']);
+    rows.push([!bk ? '⚠️' : (bk.fail > 0 || r.backupAgeHours > 36) ? '❌' : '✅', 'ສຳຮອງຄັ້ງລ່າສຸດ', bk ? bk.at + ' · ສຳເລັດ ' + bk.ok + (bk.fail ? ' · ລົ້ມເຫຼວ ' + bk.fail : '') : 'ຍັງບໍ່ເຄີຍ']);
+    rows.push([r.errors10m >= 5 ? '⚠️' : '✅', 'ຂໍ້ຜິດພາດ 10 ນາທີຜ່ານມາ', String(r.errors10m)]);
+    rows.push([r.lastError ? 'ℹ️' : '✅', 'ຂໍ້ຜິດພາດລ່າສຸດ', r.lastError ? r.lastError.at + ' · ' + r.lastError.api + ' · ' + r.lastError.msg : 'ບໍ່ມີ']);
+    rows.push(['📧', 'ສົ່ງແຈ້ງເຕືອນໄປທີ່', r.alertTo || '-']);
+    rows.forEach(function(x){
+      var d = document.createElement('div'); d.className = 'r';
+      var g = document.createElement('div'); g.className = 'g';
+      var b = document.createElement('b'); b.textContent = x[0] + ' ' + x[1];
+      var s = document.createElement('small'); s.textContent = x[2];
+      g.appendChild(b); g.appendChild(s); d.appendChild(g); box.appendChild(d);
+    });
+  }).catch(function(){});
+}
+function load(){
+  $('err').textContent = '';
+  status();
+  api({ api: 'adminRooms', key: $('key').value }).then(function(r){
+    if (r.status !== 'ok'){ $('err').textContent = r.status === 'badkey' ? 'ລະຫັດບໍ່ຖືກ' : r.status === 'locked' ? 'ລອງຜິດຫຼາຍ ລໍຖ້າ 10 ນາທີ' : 'ຜິດພາດ'; return; }
+    var box = $('list'); box.textContent = '';
+    if (!r.rooms.length) box.textContent = 'ຍັງບໍ່ມີຫ້ອງ';
+    r.rooms.slice().reverse().forEach(function(x){
+      var d = document.createElement('div'); d.className = 'r' + (x.st === 'ok' ? '' : ' off');
+      var g = document.createElement('div'); g.className = 'g';
+      var b = document.createElement('b'); b.textContent = x.name + ' · ' + x.room;
+      var s = document.createElement('small'); s.textContent = x.at + ' · ຫົວໜ້າ ' + x.leaders.join(', ') + ' · ';
+      var a = document.createElement('a'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'ເປີດຊີດ'; s.appendChild(a);
+      g.appendChild(b); g.appendChild(s);
+      var t = document.createElement('button'); t.type = 'button'; t.textContent = x.st === 'ok' ? 'ປິດຫ້ອງ' : 'ເປີດຫ້ອງ'; if (x.st === 'ok') t.className = 'ob';
+      t.onclick = function(){ if (x.st === 'ok' && !confirm('ປິດຫ້ອງ ' + x.name + ' ? ນັກຮຽນຈະເຂົ້າບໍ່ໄດ້ຈົນກວ່າຈະເປີດຄືນ (ຂໍ້ມູນບໍ່ຫາຍ)')) return; api({ api: 'adminRoomSet', key: $('key').value, room: x.room, on: x.st === 'ok' ? '0' : '1' }).then(load); };
+      d.appendChild(g); d.appendChild(t); box.appendChild(d);
+    });
+  }).catch(function(){ $('err').textContent = 'ເຊື່ອມຕໍ່ບໍ່ໄດ້'; });
+}
+$('go').onclick = load;
+</script></body></html>

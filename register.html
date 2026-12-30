@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="lo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ລົງທະບຽນຫ້ອງ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f4f7fd;--card:#fff;--ink:#1b2333;--mut:#5d6b85;--line:#dde4f1;--pri:#2a62c9;--pri2:#e1ecff;--bad:#d33;--ok:#1f9d57}
+  @media (prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa8c2;--line:#2b3548;--pri:#6f9bf0;--pri2:#223253;--bad:#ff7a70;--ok:#4fcf8a}}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans Lao',system-ui,sans-serif;padding:16px 16px 60px}
+  .w{max-width:640px;margin:0 auto}h1{font-size:24px;margin:8px 0 2px}.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+  .card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;border:1px solid var(--line)}
+  h2{font-size:16px;margin:0 0 4px}.hint{font-size:13px;color:var(--mut);margin:0 0 10px}
+  label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+  input,textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;min-height:46px}
+  textarea{min-height:150px;resize:vertical;font-family:ui-monospace,monospace;font-size:14px}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--pri);border-color:transparent}
+  button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:800}
+  .pri{background:var(--pri);color:#fff;width:100%;font-size:17px;min-height:54px}.pri:disabled{opacity:.5}
+  .lt{background:var(--pri2);color:var(--pri)}
+  .tt{display:grid;grid-template-columns:78px 1fr 1fr;gap:6px;margin-bottom:6px;background:var(--bg);padding:8px;border-radius:14px}
+  .tt .full{grid-column:1/-1;display:grid;grid-template-columns:1fr 90px 44px;gap:6px}
+  .tt input,.tt select{min-height:42px;padding:8px}
+  .rm{background:none;color:var(--bad);min-height:42px;padding:0}
+  .err{color:var(--bad);font-weight:600;margin:10px 0 0;min-height:1.4em}
+  .res h2{font-size:20px}.code{font-size:38px;font-weight:800;letter-spacing:6px;text-align:center;background:var(--pri2);color:var(--pri);border-radius:16px;padding:10px;margin:8px 0}
+  .lnk{display:flex;gap:8px;align-items:center;margin:6px 0}.lnk input{flex:1;font-size:13px}.lnk button{flex:none}
+  table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}th{color:var(--mut);font-size:12px}
+  .pw{font-family:ui-monospace,monospace;font-weight:800}.warn{background:#fff1d6;color:#7a4a00;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+  .hidden{display:none}
+  @media print{body{background:#fff;color:#000;padding:0}.noprint{display:none!important}.card{border:0}}
+</style>
+</head>
+<body>
+<div class="w">
+  <div id="form">
+    <h1>ລົງທະບຽນຫ້ອງໃໝ່</h1>
+    <p class="sub">ກອກຂໍ້ມູນຄັ້ງດຽວ ລະບົບສ້າງຊີດ ແລະ ລິ້ງສຳລັບນັກຮຽນໃຫ້ທັນທີ ໃຊ້ເວລາບໍ່ເຖິງນາທີ</p>
+
+    <div class="card">
+      <h2>1. ຂໍ້ມູນຫ້ອງ</h2>
+      <label for="invite">ລະຫັດເຊີນ (ຂໍຈາກຜູ້ດູແລລະບົບ)</label>
+      <input id="invite" autocomplete="off" autocapitalize="off">
+      <label for="rname">ຊື່ຫ້ອງ</label>
+      <input id="rname" maxlength="60" placeholder="ເຊັ່ນ ປີ 2 ຫ້ອງ A">
+      <label for="email">ອີເມວ Google ຂອງຫົວໜ້າຫ້ອງ (ບໍ່ບັງຄັບ — ເພື່ອໃຫ້ເປີດແກ້ຊີດໄດ້)</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email">
+    </div>
+
+    <div class="card">
+      <h2>2. ລາຍຊື່ນັກຮຽນ</h2>
+      <p class="hint">ວາງຈາກ Excel/Sheets ໄດ້ເລີຍ ໜຶ່ງແຖວຕໍ່ໜຶ່ງຄົນ: <b>ລະຫັດ ຊື່</b> (ຖ້າມີລະຫັດຜ່ານແລ້ວໃສ່ເປັນຖັນທີ 3) ຖ້າບໍ່ໃສ່ ລະບົບສຸ່ມລະຫັດຜ່ານ 4 ຕົວເລກໃຫ້</p>
+      <textarea id="studs" placeholder="155N0646/26	ນ. ສົມຊາຍ&#10;155N0647/26	ນ. ສົມຫວັງ"></textarea>
+      <div class="hint" id="scount"></div>
+      <label for="leaders">ລະຫັດຂອງຫົວໜ້າຫ້ອງ (ຫຼາຍຄົນຄັ່ນດ້ວຍ , ) ຕ້ອງຢູ່ໃນລາຍຊື່ຂ້າງເທິງ</label>
+      <input id="leaders" placeholder="155N0646/26, 155N0647/26" autocomplete="off">
+    </div>
+
+    <div class="card">
+      <h2>3. ຕາຕະລາງຮຽນ</h2>
+      <p class="hint">ໃສ່ແຕ່ລະຊົ່ວໂມງຮຽນ ໃນອາທິດ</p>
+      <div id="ttbox"></div>
+      <button type="button" class="lt" id="addtt">＋ ເພີ່ມຊົ່ວໂມງຮຽນ</button>
+    </div>
+
+    <button class="pri" id="go" type="button">ສ້າງຫ້ອງ</button>
+    <div class="err" id="err" role="alert"></div>
+  </div>
+
+  <div id="result" class="hidden res">
+    <div class="card">
+      <h2>✅ ສ້າງຫ້ອງສຳເລັດ: <span id="rn"></span></h2>
+      <div class="code" id="rcode"></div>
+      <div class="warn">ກະລຸນາບັນທຶກ/ພິມໜ້ານີ້ໄວ້ ລະຫັດຜ່ານຂອງນັກຮຽນສະແດງຢູ່ນີ້ (ແລະ ມີໃນຊີດ ແທັບ "นักเรียน" ຖັນ C)</div>
+      <label>ລິ້ງແອັບນັກຮຽນ (ສົ່ງເຂົ້າກຸ່ມ)</label>
+      <div class="lnk"><input id="slink" readonly><button type="button" class="lt" data-copy="slink">ຄັດລອກ</button></div>
+      <label>ລິ້ງແອັບຫົວໜ້າຫ້ອງ (ສະແກນ/ອະນຸມັດ)</label>
+      <div class="lnk"><input id="llink" readonly><button type="button" class="lt" data-copy="llink">ຄັດລອກ</button></div>
+      <label>ຊີດຂອງຫ້ອງ</label>
+      <div class="lnk"><input id="sheet" readonly><button type="button" class="lt" data-copy="sheet">ຄັດລອກ</button></div>
+    </div>
+    <div class="card">
+      <h2>ລະຫັດນັກຮຽນ ແລະ ລະຫັດຜ່ານ</h2>
+      <table><thead><tr><th>ລະຫັດ</th><th>ຊື່</th><th>ລະຫັດຜ່ານ</th></tr></thead><tbody id="ptb"></tbody></table>
+      <div class="noprint" style="display:flex;gap:8px;margin-top:12px">
+        <button type="button" class="lt" id="cpall" style="flex:1">ຄັດລອກທັງໝົດ</button>
+        <button type="button" class="lt" id="prt" style="flex:1">🖨 ພິມ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// ====== ຕັ້ງຄ່າ (ຜູ້ດູແລແກ້ຄັ້ງດຽວ) ======
+var CENTRAL_URL = 'https://script.google.com/macros/s/AKfycbxEbyW7yRU-6U50RUPZxhlPDP5IaQFQnUlvnLe1xoaK1w8Pg6kkF-Kmh0uClwgLGMsRpQ/exec';
+var STUDENT_APP = 'https://kudas0058-create.github.io/classhub/class-student.html';   // ລິ້ງແອັບນັກຮຽນ (ແກ້ໃຫ້ຕົງກັບຂອງຈິງ)
+var LEADER_APP  = 'https://kudas0058-create.github.io/classhub/class-leader.html';   // ລິ້ງແອັບຫົວໜ້າຫ້ອງ
+
+var $ = function(id){ return document.getElementById(id); };
+var DAYS = [['1', 'ຈັນ'], ['2', 'ອັງຄານ'], ['3', 'ພຸດ'], ['4', 'ພະຫັດ'], ['5', 'ສຸກ'], ['6', 'ເສົາ'], ['7', 'ອາທິດ']];
+function ttRow(v){
+  v = v || {};
+  var d = document.createElement('div'); d.className = 'tt';
+  var sel = document.createElement('select'); sel.setAttribute('aria-label', 'ມື້');
+  DAYS.forEach(function(x){ var o = document.createElement('option'); o.value = x[0]; o.textContent = x[1]; sel.appendChild(o); });
+  sel.value = v.day || '1';
+  var a = document.createElement('input'); a.type = 'time'; a.value = v.a || ''; a.setAttribute('aria-label', 'ເລີ່ມ');
+  var b = document.createElement('input'); b.type = 'time'; b.value = v.b || ''; b.setAttribute('aria-label', 'ຈົບ');
+  var full = document.createElement('div'); full.className = 'full';
+  var sub = document.createElement('input'); sub.placeholder = 'ວິຊາ'; sub.maxLength = 60; sub.value = v.sub || '';
+  var rm = document.createElement('input'); rm.placeholder = 'ຫ້ອງ'; rm.maxLength = 30; rm.value = v.room || '';
+  var x = document.createElement('button'); x.type = 'button'; x.className = 'rm'; x.textContent = '✕'; x.setAttribute('aria-label', 'ລົບ');
+  x.onclick = function(){ d.remove(); };
+  full.appendChild(sub); full.appendChild(rm); full.appendChild(x);
+  d.appendChild(sel); d.appendChild(a); d.appendChild(b); d.appendChild(full);
+  d._get = function(){ return [sel.value, a.value, b.value, sub.value.trim(), rm.value.trim()]; };
+  $('ttbox').appendChild(d);
+}
+for (var i = 0; i < 3; i++) ttRow();
+$('addtt').onclick = function(){ ttRow(); };
+
+function parseStudents(txt){
+  var out = [];
+  String(txt || '').split(/\r?\n/).forEach(function(line){
+    line = line.trim(); if (!line) return;
+    var parts;
+    if (line.indexOf('\t') >= 0) parts = line.split('\t');
+    else if (line.indexOf(',') >= 0) parts = line.split(',');
+    else { var m = /^(\S+)\s+(.+)$/.exec(line); parts = m ? [m[1], m[2]] : [line]; }
+    parts = parts.map(function(x){ return x.trim(); });
+    if (parts.length >= 2 && parts[0] && parts[1]) out.push([parts[0], parts[1], parts[2] || '']);
+  });
+  return out;
+}
+$('studs').oninput = function(){ var n = parseStudents($('studs').value).length; $('scount').textContent = n ? 'ອ່ານໄດ້ ' + n + ' ຄົນ' : ''; };
+
+function copyText(t){
+  if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+  var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {} ta.remove(); return Promise.resolve();
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(btn){
+  btn.onclick = function(){ copyText($(btn.getAttribute('data-copy')).value).then(function(){ var o = btn.textContent; btn.textContent = 'ແລ້ວ ✓'; setTimeout(function(){ btn.textContent = o; }, 1500); }); };
+});
+
+var MSG = { badinvite: 'ລະຫັດເຊີນບໍ່ຖືກ', locked: 'ລອງຜິດຫຼາຍເກີນໄປ ລໍຖ້າ 10 ນາທີ', noname: 'ກະລຸນາໃສ່ຊື່ຫ້ອງ', nostudents: 'ບໍ່ພົບລາຍຊື່ນັກຮຽນ', toomany: 'ນັກຮຽນຫຼາຍເກີນ 200 ຄົນ',
+  noleader: 'ລະຫັດຫົວໜ້າຫ້ອງຕ້ອງຢູ່ໃນລາຍຊື່ນັກຮຽນ', nott: 'ກະລຸນາໃສ່ຕາຕະລາງຢ່າງໜ້ອຍ 1 ຊົ່ວໂມງຮຽນ (ມື້, ເວລາເລີ່ມ-ຈົບ, ວິຊາ)', busy: 'ລະບົບບໍ່ຫວ່າງ ລອງໃໝ່', limit: 'ມື້ນີ້ສ້າງຫ້ອງຄົບໂຄຕ້າແລ້ວ ລອງໃໝ່ມື້ອື່ນ', error: 'ມີບາງຢ່າງຜິດພາດ ລອງໃໝ່' };
+$('go').onclick = function(){
+  var err = $('err'); err.textContent = '';
+  if (CENTRAL_URL.indexOf('/exec') < 0){ err.textContent = 'ຍັງບໍ່ໄດ້ຕັ້ງລິ້ງລະບົບສູນກາງ (CENTRAL_URL)'; return; }
+  var studs = parseStudents($('studs').value);
+  var tt = []; Array.prototype.forEach.call(document.querySelectorAll('#ttbox .tt'), function(d){ var r = d._get(); if (r[1] && r[2] && r[3]) tt.push(r); });
+  var leaders = $('leaders').value.split(/[,\s]+/).filter(Boolean);
+  if (!$('invite').value.trim()){ err.textContent = 'ກະລຸນາໃສ່ລະຫັດເຊີນ'; return; }
+  if (!$('rname').value.trim()){ err.textContent = MSG.noname; return; }
+  if (!studs.length){ err.textContent = MSG.nostudents; return; }
+  if (!leaders.length){ err.textContent = 'ກະລຸນາໃສ່ລະຫັດຫົວໜ້າຫ້ອງ'; return; }
+  if (!tt.length){ err.textContent = MSG.nott; return; }
+  var btn = $('go'); btn.disabled = true; btn.textContent = 'ກຳລັງສ້າງຫ້ອງ... (ປະມານ 10-20 ວິ)';
+  fetch(CENTRAL_URL, { method: 'POST', body: JSON.stringify({ api: 'registerRoom', invite: $('invite').value.trim(), name: $('rname').value.trim(), email: $('email').value.trim(), students: studs, leaders: leaders, tt: tt }) })
+    .then(function(r){ return r.json(); })
+    .then(function(r){
+      btn.disabled = false; btn.textContent = 'ສ້າງຫ້ອງ';
+      if (r.status !== 'ok'){ err.textContent = MSG[r.status] || 'ສ້າງບໍ່ສຳເລັດ (' + r.status + ')'; return; }
+      show(r);
+    })
+    .catch(function(){ btn.disabled = false; btn.textContent = 'ສ້າງຫ້ອງ'; err.textContent = 'ເຊື່ອມຕໍ່ບໍ່ໄດ້ ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່ (ກວດກ່ອນວ່າຫ້ອງບໍ່ໄດ້ຖືກສ້າງຊ້ຳ)'; });
+};
+function show(r){
+  $('form').classList.add('hidden'); $('result').classList.remove('hidden');
+  $('rn').textContent = r.name; $('rcode').textContent = r.room;
+  $('slink').value = STUDENT_APP + '?room=' + r.room; $('llink').value = LEADER_APP + '?room=' + r.room; $('sheet').value = r.sheetUrl;
+  var tb = $('ptb'); tb.textContent = '';
+  r.students.forEach(function(s){
+    var tr = tb.insertRow(); tr.insertCell().textContent = s.code; tr.insertCell().textContent = s.name;
+    var c = tr.insertCell(); c.textContent = s.pass; c.className = 'pw';
+  });
+  $('cpall').onclick = function(){ copyText(r.students.map(function(s){ return s.code + '\t' + s.name + '\t' + s.pass; }).join('\n')); $('cpall').textContent = 'ແລ້ວ ✓'; };
+  $('prt').onclick = function(){ window.print(); };
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
