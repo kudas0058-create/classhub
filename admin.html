@@ -1,59 +1,153 @@
 <!doctype html>
-<html lang="lo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>ຜູ້ດູແລ</title>
+<html lang="lo"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>ຜູ້ດູແລລະບົບ</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f7fd;--card:#fff;--ink:#1b2333;--mut:#5d6b85;--line:#dde4f1;--pri:#2a62c9;--bad:#d33;--ok:#1f9d57}
-@media (prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa8c2;--line:#2b3548;--pri:#6f9bf0;--bad:#ff7a70;--ok:#4fcf8a}}
+:root{--bg:#f4f7fd;--card:#fff;--ink:#1b2333;--mut:#5d6b85;--line:#dde4f1;--pri:#2a62c9;--bad:#c62828;--ok:#17734a;--soft:#e3ecfd}
+@media (prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa8c2;--line:#2b3548;--pri:#6f9bf0;--bad:#ff7a70;--ok:#4fcf8a;--soft:#243556}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans Lao',system-ui,sans-serif;padding:16px}
-.w{max-width:680px;margin:0 auto}h1{font-size:22px}input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:11px;min-height:46px}
+.w{max-width:720px;margin:0 auto}h1{font-size:22px;margin:4px 0 12px}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px}
 button{font:inherit;font-weight:800;border:0;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;background:var(--pri);color:#fff}
-.r{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px;display:flex;gap:10px;align-items:center}
-.r .g{flex:1;min-width:0}.r b{display:block}.r small{color:var(--mut)}.r a{color:var(--pri)}.off{opacity:.55}.ob{background:var(--bad)}.err{color:var(--bad);min-height:1.4em}
+button.sec{background:var(--soft);color:var(--pri)}button.ob{background:var(--bad)}button.ok{background:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.pw{display:flex;gap:8px}.pw input{flex:1}.pw button{flex:none;min-width:72px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.row input[type=checkbox]{width:20px;min-height:20px;height:20px;margin:0}
+.err{color:var(--bad);min-height:1.4em;font-weight:600}.hide{display:none!important}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center}.tile b{display:block;font-size:24px;line-height:1.2}.tile small{color:var(--mut);font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chip{background:var(--card);color:var(--ink);border:1.5px solid var(--line);min-height:44px}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.rm{margin-top:10px}.rm.off{opacity:.62}.rm .top{display:flex;gap:10px;align-items:center}.rm .nm{flex:1;min-width:0}.rm .nm b{font-size:17px;display:block;line-height:1.35}
+.rm small{color:var(--mut);display:block}.badge{font-size:12px;font-weight:800;padding:2px 10px;border-radius:10px;background:var(--soft);color:var(--pri);white-space:nowrap}.badge.off{background:#fde4e1;color:#9c1f18}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.acts button,.acts a{min-height:40px;padding:0 12px;font-size:14px;border-radius:10px;display:inline-flex;align-items:center;text-decoration:none}
+.acts a{background:var(--soft);color:var(--pri);font-weight:800}
+.stt{display:flex;gap:8px;align-items:flex-start;margin-top:6px}.stt b{font-weight:600}.stt small{margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b2333;color:#fff;padding:10px 18px;border-radius:22px;font-weight:600;z-index:9}
 </style></head><body><div class="w">
-<h1>ຜູ້ດູແລລະບົບ — ລາຍຊື່ຫ້ອງ</h1>
-<input id="key" type="password" placeholder="ລະຫັດຜູ້ດູແລ (ADMIN_KEY)" autocomplete="off">
-<p><button id="go" type="button" style="width:100%">ເບິ່ງລາຍຊື່ຫ້ອງ</button></p><div class="err" id="err"></div><div id="st"></div><div id="list"></div></div>
+<h1>ຜູ້ດູແລລະບົບ</h1>
+
+<div class="card" id="login">
+  <div class="pw"><input id="key" type="password" placeholder="ລະຫັດຜູ້ດູແລ (ADMIN_KEY)" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ລະຫັດຜູ້ດູແລ">
+  <button id="eye" type="button" class="sec" aria-label="ສະແດງ ຫຼື ເຊື່ອງລະຫັດ" aria-pressed="false">ສະແດງ</button></div>
+  <div class="row" style="margin-top:10px;justify-content:space-between">
+    <label><input id="rem" type="checkbox"> ຈື່ໄວ້ໃນແທັບນີ້ (ຈົນປິດແທັບ)</label>
+    <button id="go" type="button">ເຂົ້າສູ່ລະບົບ</button>
+  </div>
+  <div class="err" id="err" role="alert"></div>
+</div>
+
+<div id="main" class="hide">
+  <div class="row" style="justify-content:space-between;margin-top:10px">
+    <small id="upd" style="color:var(--mut)"></small>
+    <span class="row"><button id="rf" type="button" class="sec">ໂຫຼດໃໝ່</button><button id="csv" type="button" class="sec">ດາວໂຫຼດ CSV</button><button id="out" type="button" class="sec">ອອກ</button></span>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <div class="card" style="padding:0"><button id="sth" type="button" class="sec" style="width:100%;border-radius:16px;text-align:left;min-height:48px">ສະຖານະລະບົບ ▾</button><div id="st" class="hide" style="padding:0 14px 12px"></div></div>
+  <div style="margin-top:12px"><input id="q" type="search" placeholder="ຄົ້ນຫາ ຊື່ຫ້ອງ / ລະຫັດຫ້ອງ / ຫົວໜ້າ" aria-label="ຄົ້ນຫາຫ້ອງ"></div>
+  <div class="chips" id="chips"></div>
+  <div class="row" style="margin-top:10px"><label style="flex:1">ລຽງ<select id="sort" style="margin-left:8px"><option value="new">ໃໝ່ສຸດກ່ອນ</option><option value="old">ເກົ່າສຸດກ່ອນ</option><option value="name">ຕາມຊື່ ກ-ຮ</option></select></label></div>
+  <div id="list"></div>
+</div>
+</div><div id="toast" class="toast hide" role="status"></div>
 <script>
 var CENTRAL_URL = 'https://script.google.com/macros/s/AKfycbxEbyW7yRU-6U50RUPZxhlPDP5IaQFQnUlvnLe1xoaK1w8Pg6kkF-Kmh0uClwgLGMsRpQ/exec', $ = function(i){ return document.getElementById(i); };
+var rooms = [], filt = 'all', loaded = false;
 function api(p){ var u = new URL(CENTRAL_URL); Object.keys(p).forEach(function(k){ u.searchParams.set(k, p[k]); }); return fetch(u).then(function(r){ return r.json(); }); }
+function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+function toast(m){ var t = $('toast'); t.textContent = m; t.classList.remove('hide'); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.add('hide'); }, 1800); }
+function copy(txt){
+  var done = function(){ toast('ຄັດລອກແລ້ວ'); };
+  if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done, function(){ prompt('ຄັດລອກລິ້ງ', txt); }); }
+  else { prompt('ຄັດລອກລິ້ງ', txt); }
+}
+function link(file, room){ return new URL(file + '?room=' + encodeURIComponent(room), location.href).href; }
+// ---- ເບິ່ງ/ເຊື່ອງລະຫັດ ----
+$('eye').onclick = function(){
+  var show = $('key').type === 'password';
+  $('key').type = show ? 'text' : 'password';
+  $('eye').textContent = show ? 'ເຊື່ອງ' : 'ສະແດງ'; $('eye').setAttribute('aria-pressed', show ? 'true' : 'false');
+  $('key').focus();
+};
+$('key').addEventListener('keydown', function(e){ if (e.key === 'Enter') load(); });
+function key(){ return $('key').value.trim(); }
+// ---- ສະຖານະລະບົບ ----
 function status(){
   var box = $('st'); box.textContent = '';
-  api({ api: 'adminStatus', key: $('key').value }).then(function(r){
+  api({ api: 'adminStatus', key: key() }).then(function(r){
     if (r.status !== 'ok') return;
-    var rows = [], bk = r.backup;
-    rows.push([r.backupTrigger ? '✅' : '⚠️', 'ສຳຮອງອັດຕະໂນມັດ', r.backupTrigger ? 'ເປີດຢູ່' : 'ຍັງບໍ່ເປີດ (Run setupBackup)']);
-    rows.push([!bk ? '⚠️' : (bk.fail > 0 || r.backupAgeHours > 36) ? '❌' : '✅', 'ສຳຮອງຄັ້ງລ່າສຸດ', bk ? bk.at + ' · ສຳເລັດ ' + bk.ok + (bk.fail ? ' · ລົ້ມເຫຼວ ' + bk.fail : '') : 'ຍັງບໍ່ເຄີຍ']);
-    rows.push([r.errors10m >= 5 ? '⚠️' : '✅', 'ຂໍ້ຜິດພາດ 10 ນາທີຜ່ານມາ', String(r.errors10m)]);
-    rows.push([r.lastError ? 'ℹ️' : '✅', 'ຂໍ້ຜິດພາດລ່າສຸດ', r.lastError ? r.lastError.at + ' · ' + r.lastError.api + ' · ' + r.lastError.msg : 'ບໍ່ມີ']);
-    rows.push(['📧', 'ສົ່ງແຈ້ງເຕືອນໄປທີ່', r.alertTo || '-']);
-    rows.forEach(function(x){
-      var d = document.createElement('div'); d.className = 'r';
-      var g = document.createElement('div'); g.className = 'g';
-      var b = document.createElement('b'); b.textContent = x[0] + ' ' + x[1];
-      var s = document.createElement('small'); s.textContent = x[2];
-      g.appendChild(b); g.appendChild(s); d.appendChild(g); box.appendChild(d);
-    });
+    var bk = r.backup;
+    var rows = [
+      [r.backupTrigger ? '✅' : '⚠️', 'ສຳຮອງອັດຕະໂນມັດ', r.backupTrigger ? 'ເປີດຢູ່' : 'ຍັງບໍ່ເປີດ (ລັນ setupBackup)'],
+      [!bk ? '⚠️' : (bk.fail > 0 || r.backupAgeHours > 36) ? '❌' : '✅', 'ສຳຮອງຄັ້ງລ່າສຸດ', bk ? bk.at + ' · ສຳເລັດ ' + bk.ok + (bk.fail ? ' · ລົ້ມເຫຼວ ' + bk.fail : '') : 'ຍັງບໍ່ເຄີຍ'],
+      [r.errors10m >= 5 ? '⚠️' : '✅', 'ຂໍ້ຜິດພາດ 10 ນາທີຜ່ານມາ', String(r.errors10m)],
+      [r.lastError ? 'ℹ️' : '✅', 'ຂໍ້ຜິດພາດລ່າສຸດ', r.lastError ? r.lastError.at + ' · ' + r.lastError.api + ' · ' + r.lastError.msg : 'ບໍ່ມີ'],
+      ['📧', 'ສົ່ງແຈ້ງເຕືອນໄປທີ່', r.alertTo || '-']];
+    var bad = rows.some(function(x){ return x[0] === '❌' || x[0] === '⚠️'; });
+    $('sth').textContent = (bad ? '⚠️ ' : '✅ ') + 'ສະຖານະລະບົບ ' + (bad ? '— ມີເລື່ອງຕ້ອງເບິ່ງ' : '— ປົກກະຕິ') + ' ▾';
+    rows.forEach(function(x){ var d = el('div', 'stt'); d.appendChild(el('span', '', x[0])); var g = el('div'); g.appendChild(el('b', '', x[1])); g.appendChild(el('small', '', x[2])); d.appendChild(g); box.appendChild(d); });
   }).catch(function(){});
 }
-function load(){
-  $('err').textContent = '';
-  status();
-  api({ api: 'adminRooms', key: $('key').value }).then(function(r){
-    if (r.status !== 'ok'){ $('err').textContent = r.status === 'badkey' ? 'ລະຫັດບໍ່ຖືກ' : r.status === 'locked' ? 'ລອງຜິດຫຼາຍ ລໍຖ້າ 10 ນາທີ' : 'ຜິດພາດ'; return; }
-    var box = $('list'); box.textContent = '';
-    if (!r.rooms.length) box.textContent = 'ຍັງບໍ່ມີຫ້ອງ';
-    r.rooms.slice().reverse().forEach(function(x){
-      var d = document.createElement('div'); d.className = 'r' + (x.st === 'ok' ? '' : ' off');
-      var g = document.createElement('div'); g.className = 'g';
-      var b = document.createElement('b'); b.textContent = x.name + ' · ' + x.room;
-      var s = document.createElement('small'); s.textContent = x.at + ' · ຫົວໜ້າ ' + x.leaders.join(', ') + ' · ';
-      var a = document.createElement('a'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'ເປີດຊີດ'; s.appendChild(a);
-      g.appendChild(b); g.appendChild(s);
-      var t = document.createElement('button'); t.type = 'button'; t.textContent = x.st === 'ok' ? 'ປິດຫ້ອງ' : 'ເປີດຫ້ອງ'; if (x.st === 'ok') t.className = 'ob';
-      t.onclick = function(){ if (x.st === 'ok' && !confirm('ປິດຫ້ອງ ' + x.name + ' ? ນັກຮຽນຈະເຂົ້າບໍ່ໄດ້ຈົນກວ່າຈະເປີດຄືນ (ຂໍ້ມູນບໍ່ຫາຍ)')) return; api({ api: 'adminRoomSet', key: $('key').value, room: x.room, on: x.st === 'ok' ? '0' : '1' }).then(load); };
-      d.appendChild(g); d.appendChild(t); box.appendChild(d);
-    });
-  }).catch(function(){ $('err').textContent = 'ເຊື່ອມຕໍ່ບໍ່ໄດ້'; });
+$('sth').onclick = function(){ $('st').classList.toggle('hide'); };
+// ---- ລາຍຊື່ຫ້ອງ ----
+function tiles(){
+  var open = rooms.filter(function(x){ return x.st === 'ok'; }).length, lead = 0; rooms.forEach(function(x){ lead += x.leaders.length; });
+  var box = $('tiles'); box.textContent = '';
+  [['ທັງໝົດ', rooms.length], ['ເປີດຢູ່', open], ['ປິດແລ້ວ', rooms.length - open], ['ຫົວໜ້າ', lead]].forEach(function(t){ var d = el('div', 'tile'); d.appendChild(el('b', '', t[1])); d.appendChild(el('small', '', t[0])); box.appendChild(d); });
+  var ch = $('chips'); ch.textContent = '';
+  [['all', 'ທັງໝົດ'], ['ok', 'ເປີດຢູ່'], ['off', 'ປິດແລ້ວ']].forEach(function(c){ var b = el('button', 'chip' + (filt === c[0] ? ' on' : ''), c[1]); b.type = 'button'; b.setAttribute('aria-pressed', filt === c[0] ? 'true' : 'false'); b.onclick = function(){ filt = c[0]; tiles(); draw(); }; ch.appendChild(b); });
 }
-$('go').onclick = load;
+function draw(){
+  var q = $('q').value.trim().toLowerCase(), box = $('list'); box.textContent = '';
+  var a = rooms.filter(function(x){
+    if (filt === 'ok' && x.st !== 'ok') return false; if (filt === 'off' && x.st === 'ok') return false;
+    return !q || (x.name + ' ' + x.room + ' ' + x.leaders.join(' ')).toLowerCase().indexOf(q) >= 0;
+  });
+  var s = $('sort').value;
+  a.sort(function(m, n){ return s === 'name' ? String(m.name).localeCompare(String(n.name), 'lo') : (s === 'old' ? String(m.at).localeCompare(String(n.at)) : String(n.at).localeCompare(String(m.at))); });
+  if (!a.length){ box.appendChild(el('div', 'card', rooms.length ? 'ບໍ່ພົບຫ້ອງທີ່ຄົ້ນຫາ' : 'ຍັງບໍ່ມີຫ້ອງ')); return; }
+  a.forEach(function(x){
+    var open = x.st === 'ok', d = el('div', 'card rm' + (open ? '' : ' off'));
+    var top = el('div', 'top'), nm = el('div', 'nm');
+    nm.appendChild(el('b', '', x.name)); nm.appendChild(el('small', '', 'ລະຫັດຫ້ອງ ' + x.room + ' · ' + x.at));
+    nm.appendChild(el('small', '', 'ຫົວໜ້າ: ' + (x.leaders.join(', ') || '-')));
+    top.appendChild(nm); top.appendChild(el('span', 'badge' + (open ? '' : ' off'), open ? 'ເປີດຢູ່' : 'ປິດແລ້ວ')); d.appendChild(top);
+    var ac = el('div', 'acts');
+    function cb(t, fn, cls){ var b = el('button', cls || 'sec', t); b.type = 'button'; b.onclick = fn; ac.appendChild(b); }
+    cb('ຄັດລອກລະຫັດ', function(){ copy(x.room); });
+    cb('ລິ້ງນັກຮຽນ', function(){ copy(link('class-student.html', x.room)); });
+    cb('ລິ້ງຫົວໜ້າ', function(){ copy(link('class-leader.html', x.room)); });
+    var a = el('a', '', 'ເປີດຊີດ'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; ac.appendChild(a);
+    cb(open ? 'ປິດຫ້ອງ' : 'ເປີດຫ້ອງ', function(){
+      if (open && !confirm('ປິດຫ້ອງ ' + x.name + ' ? ນັກຮຽນຈະເຂົ້າບໍ່ໄດ້ຈົນກວ່າຈະເປີດຄືນ (ຂໍ້ມູນບໍ່ຫາຍ)')) return;
+      api({ api: 'adminRoomSet', key: key(), room: x.room, on: open ? '0' : '1' }).then(function(r){ if (r.status === 'ok') { toast(open ? 'ປິດຫ້ອງແລ້ວ' : 'ເປີດຫ້ອງແລ້ວ'); load(true); } else toast('ບໍ່ສຳເລັດ'); }).catch(function(){ toast('ເຊື່ອມຕໍ່ບໍ່ໄດ້'); });
+    }, open ? 'ob' : 'ok');
+    d.appendChild(ac); box.appendChild(d);
+  });
+}
+function load(quiet){
+  $('err').textContent = '';
+  if (!key()){ $('err').textContent = 'ໃສ່ລະຫັດກ່ອນ'; return; }
+  $('go').disabled = true;
+  api({ api: 'adminRooms', key: key() }).then(function(r){
+    $('go').disabled = false;
+    if (r.status !== 'ok'){ $('err').textContent = r.status === 'badkey' ? 'ລະຫັດບໍ່ຖືກ — ກົດ "ສະແດງ" ເພື່ອກວດສິ່ງທີ່ພິມ' : r.status === 'locked' ? 'ລອງຜິດຫຼາຍ ລໍຖ້າ 10 ນາທີ' : 'ຜິດພາດ'; return; }
+    rooms = r.rooms || []; loaded = true;
+    try { if ($('rem').checked) sessionStorage.setItem('adm_key', key()); else sessionStorage.removeItem('adm_key'); } catch (e) {}
+    $('login').classList.add('hide'); $('main').classList.remove('hide');
+    $('upd').textContent = 'ອັບເດດ ' + new Date().toTimeString().slice(0, 5);
+    tiles(); draw(); if (!quiet) status(); else status();
+  }).catch(function(){ $('go').disabled = false; $('err').textContent = 'ເຊື່ອມຕໍ່ບໍ່ໄດ້'; });
+}
+$('go').onclick = function(){ load(); };
+$('rf').onclick = function(){ load(true); };
+$('q').addEventListener('input', draw); $('sort').addEventListener('change', draw);
+$('out').onclick = function(){ try { sessionStorage.removeItem('adm_key'); } catch (e) {} $('key').value = ''; rooms = []; $('main').classList.add('hide'); $('login').classList.remove('hide'); $('key').focus(); };
+$('csv').onclick = function(){
+  var q = function(v){ return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; };
+  var lines = [['ລະຫັດຫ້ອງ', 'ຊື່ຫ້ອງ', 'ສະຖານະ', 'ວັນທີສ້າງ', 'ຫົວໜ້າ', 'ລິ້ງຊີດ'].map(q).join(',')];
+  rooms.forEach(function(x){ lines.push([x.room, x.name, x.st === 'ok' ? 'ເປີດ' : 'ປິດ', x.at, x.leaders.join(' '), x.url].map(q).join(',')); });
+  var b = new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }), a = document.createElement('a');
+  a.href = URL.createObjectURL(b); a.download = 'rooms.csv'; document.body.appendChild(a); a.click(); a.remove();
+};
+try { var sk = sessionStorage.getItem('adm_key'); if (sk){ $('key').value = sk; $('rem').checked = true; load(); } } catch (e) {}
 </script></body></html>
